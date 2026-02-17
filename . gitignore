@@ -1,0 +1,7 @@
+# local config (contains IPs, connection names, etc.)
+install/config.env
+
+# editor / OS
+.DS_Store
+*.swp
+*.swo

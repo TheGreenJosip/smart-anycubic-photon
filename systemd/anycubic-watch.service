@@ -1,0 +1,14 @@
+[Unit]
+Description=Anycubic upload watcher (staging -> USB image -> reattach)
+After=network-online.target smbd.service usb-gadget.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/usr/local/sbin/anycubic-watch.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

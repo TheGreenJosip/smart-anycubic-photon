@@ -1,0 +1,31 @@
+[global]
+   workgroup = WORKGROUP
+   server string = Anycubic WiFi USB (Pi Zero)
+   netbios name = ANYCUBIC
+   security = user
+   map to guest = never
+   server min protocol = SMB2
+   server max protocol = SMB3
+
+   interfaces = lo wlan0
+   bind interfaces only = yes
+
+   vfs objects = catia fruit streams_xattr
+   fruit:metadata = stream
+   fruit:resource = xattr
+   fruit:encoding = native
+   fruit:veto_appledouble = yes
+   fruit:posix_rename = yes
+   fruit:zero_file_id = yes
+
+[{{SMB_SHARE_NAME}}]
+   comment = Anycubic Upload (staging)
+   path = {{STAGING_DIR}}
+   browseable = yes
+   read only = no
+   valid users = {{SMB_USER}}
+   force user = {{SMB_USER}}
+   create mask = 0664
+   directory mask = 0775
+   veto files = /._*/.DS_Store/
+   delete veto files = yes

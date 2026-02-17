@@ -1,0 +1,12 @@
+[Unit]
+Description=USB Gadget Mass Storage
+After=local-fs.target
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/usb-gadget.sh
+
+[Install]
+WantedBy=multi-user.target
